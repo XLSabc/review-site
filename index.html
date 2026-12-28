@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>拾阶 · 期末复习</title>
+  <meta name="description" content="把高程 B 与高等数学（上）的复习资料整理到一处。按章节复习、用模拟卷校准，并统一搜索两科知识点与题目。">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0f2c24">
+  <link rel="canonical" href="https://xlsabc.github.io/review-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xlsabc.github.io/review-site/">
+  <meta property="og:title" content="拾阶 · 期末复习">
+  <meta property="og:description" content="高程 B 与高等数学（上）的统一复习入口：章节、逐行例题、题库、模拟卷和跨科搜索。">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/search-index.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" aria-label="站点导航">
+      <button class="brand" type="button" data-nav="home" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="7" y="23" width="7" height="10" rx="2" fill="currentColor"/>
+            <rect x="16.5" y="16" width="7" height="17" rx="2" fill="currentColor"/>
+            <rect x="26" y="8" width="7" height="25" rx="2" fill="currentColor"/>
+            <path d="M7 17.5 32.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <b>拾阶</b>
+          <small>REVIEW STUDIO</small>
+        </span>
+      </button>
+
+      <nav class="side-nav" aria-label="科目与页面">
+        <button class="side-link is-active" type="button" data-nav="home" aria-current="page">
+          <svg class="side-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="6" height="6" rx="1.5"/>
+            <rect x="14" y="4" width="6" height="6" rx="1.5"/>
+            <rect x="4" y="14" width="6" height="6" rx="1.5"/>
+            <rect x="14" y="14" width="6" height="6" rx="1.5"/>
+          </svg>
+          <span class="side-main"><b>总览</b><small>两门课的复习台</small></span>
+        </button>
+
+        <p class="side-label">科目</p>
+
+        <button class="side-link side-subject" type="button" data-nav="gaocheng">
+          <span class="side-num" aria-hidden="true">01</span>
+          <span class="side-main"><b>高程 B</b><small>C / C++</small></span>
+          <span class="side-pct" data-side-progress="gaocheng">0%</span>
+        </button>
+        <button class="side-link side-subject" type="button" data-nav="gaoshu">
+          <span class="side-num" aria-hidden="true">02</span>
+          <span class="side-main"><b>高等数学（上）</b><small>微积分</small></span>
+          <span class="side-pct" data-side-progress="gaoshu">0%</span>
+        </button>
+        <button class="side-link side-subject is-pending" type="button" disabled title="当前资料包里没有发现大物文件">
+          <span class="side-num" aria-hidden="true">03</span>
+          <span class="side-main"><b>大学物理</b><small>资料待补充</small></span>
+          <span class="side-pct">—</span>
+        </button>
+      </nav>
+
+      <div class="side-spacer"></div>
+
+      <button class="side-search" type="button" data-open-search aria-label="搜索全部考点">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="m16 16 4.5 4.5"/>
+        </svg>
+        <span>搜索全部考点</span>
+        <kbd>/</kbd>
+      </button>
+
+      <button class="side-link side-archive" type="button" data-open-records>
+        <svg class="side-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 7.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5S15.9 10 12 10 5 8.9 5 7.5Z"/>
+          <path d="M5 7.5v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>
+          <path d="M5 11.5v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>
+        </svg>
+        <span class="side-main"><b>学习档案</b><small>导出 / 导入进度</small></span>
+      </button>
+
+      <p class="side-note">进度只保存在当前浏览器。<br>换设备前，记得导出学习档案。</p>
+    </aside>
+
+    <div class="workspace">
+      <section class="home" id="main-content" aria-label="复习总览">
+        <div class="home-inner">
+          <noscript><p class="local-note">这个复习站需要启用 JavaScript 才能切换科目、搜索和保存本地进度。</p></noscript>
+          <header class="home-top">
+            <button class="mobile-brand" type="button" data-nav="home" aria-label="回到总览">
+              <span class="brand-mark brand-mark--small" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <rect x="7" y="23" width="7" height="10" rx="2" fill="currentColor"/>
+                  <rect x="16.5" y="16" width="7" height="17" rx="2" fill="currentColor"/>
+                  <rect x="26" y="8" width="7" height="25" rx="2" fill="currentColor"/>
+                </svg>
+              </span>
+              <b>拾阶</b>
+            </button>
+            <div class="crumb">总览 <span>/</span> 期末复习</div>
+            <div class="home-meta">
+              <span class="today" id="today">期末复习</span>
+              <span class="status-pill"><i aria-hidden="true"></i>本地记录</span>
+              <button class="search-trigger" type="button" data-open-search aria-label="搜索全部考点">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5"/>
+                  <path d="m16 16 4.5 4.5"/>
+                </svg>
+                <span>搜索</span>
+              </button>
+            </div>
+          </header>
+
+          <section class="hero" aria-labelledby="hero-title">
+            <svg class="hero-art" viewBox="0 0 700 460" fill="none" aria-hidden="true">
+              <g stroke="currentColor" stroke-width="1.2">
+                <path d="M382 460V354h73v-80h71v-78h70v-82h88"/>
+                <path d="M392 416h98v-92h80v-72h78v-72h62" opacity=".52"/>
+                <path d="M16 398c174 0 248-46 337-118C440 210 520 118 672 74" stroke-dasharray="5 9" opacity=".65"/>
+              </g>
+              <circle cx="638" cy="87" r="6.5" fill="currentColor"/>
+              <circle cx="535" cy="144" r="3.5" fill="currentColor" opacity=".7"/>
+              <circle cx="455" cy="201" r="3.5" fill="currentColor" opacity=".7"/>
+              <path d="M599 87h70M668 87l-18-17M668 87l-18 17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="hero-copy">
+              <p class="eyebrow">REVIEW WORKSPACE <i aria-hidden="true"></i> 期末复习</p>
+              <h1 id="hero-title">把不会的，<br><em>练成会的。</em></h1>
+              <p class="hero-lead">高程 B 与高等数学（上）已经整理到一处。先用一套卷找到薄弱点，再回到章节里，把每一个概念练扎实。</p>
+              <div class="hero-actions">
+                <button class="btn btn-lime" type="button" id="hero-continue">
+                  <span id="hero-continue-label">开始第一轮复习</span>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button class="btn btn-ghost" type="button" data-open-search>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  搜索全部考点
+                </button>
+              </div>
+            </div>
+
+            <aside class="hero-side" aria-label="学习进度">
+              <div class="hero-side-head">
+                <b>你的进度</b>
+                <small>保存在本机</small>
+              </div>
+              <div class="hero-progress" id="hero-progress"></div>
+              <button class="hero-link" type="button" data-open-records>
+                管理学习档案
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </aside>
+          </section>
+
+          <div class="section-head" id="subjects">
+            <div>
+              <p class="eyebrow">SUBJECTS</p>
+              <h2>两门课，一个节奏</h2>
+            </div>
+            <p>先选一门进入，进度会自动接上。</p>
+          </div>
+
+          <div class="subject-grid">
+            <article class="subject-card subject-card--gaocheng" id="subject-gaocheng">
+              <div class="card-cover">
+                <span class="card-kind">PROGRAMMING</span>
+                <span class="card-num" aria-hidden="true">01</span>
+                <span class="card-glyph" aria-hidden="true">{ }</span>
+                <div class="card-cover-title">
+                  <small>C / C++</small>
+                  <strong>高程 B</strong>
+                </div>
+              </div>
+              <div class="card-body">
+                <p class="card-lead">从程序入门到文件与对象，按章节把 C / C++ 真正写顺。</p>
+                <ul class="card-facts" aria-label="高程 B 资料概况">
+                  <li>9 章知识点</li>
+                  <li>44 个逐行例题</li>
+                  <li>3 套强化卷</li>
+                </ul>
+                <div class="card-progress">
+                  <div class="progress-head">
+                    <span>专题掌握</span>
+                    <b data-card-progress="gaocheng">0 / 44</b>
+                  </div>
+                  <span class="bar" data-card-bar="gaocheng" role="progressbar" aria-label="高程 B 专题掌握进度" aria-valuemin="0" aria-valuemax="44" aria-valuenow="0"><span></span></span>
+                  <p class="last-line" data-card-last="gaocheng">还没有学习记录</p>
+                </div>
+                <div class="card-actions">
+                  <button class="btn btn-dark" type="button" data-nav="gaocheng">
+                    进入复习
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <div class="card-links">
+                    <button type="button" data-nav="gaocheng" data-target="fix">改错路线</button>
+                    <button type="button" data-nav="gaocheng" data-target="mock">限时模考</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="subject-card subject-card--gaoshu" id="subject-gaoshu">
+              <div class="card-cover">
+                <span class="card-kind">CALCULUS</span>
+                <span class="card-num" aria-hidden="true">02</span>
+                <span class="card-glyph card-glyph--integral" aria-hidden="true">∫</span>
+                <div class="card-cover-title">
+                  <small>CALCULUS I</small>
+                  <strong>高等数学（上）</strong>
+                </div>
+              </div>
+              <div class="card-body">
+                <p class="card-lead">极限、微分与积分，用方法、题库和模拟卷把计算与证明练熟。</p>
+                <ul class="card-facts" aria-label="高等数学（上）资料概况">
+                  <li>24 讲方法</li>
+                  <li>2,603 个考点与题目</li>
+                  <li>14 套模拟卷</li>
+                </ul>
+                <div class="card-progress">
+                  <div class="progress-head">
+                    <span>已掌握</span>
+                    <b data-card-progress="gaoshu">0 / 2,603</b>
+                  </div>
+                  <span class="bar" data-card-bar="gaoshu" role="progressbar" aria-label="高等数学（上）掌握进度" aria-valuemin="0" aria-valuemax="2603" aria-valuenow="0"><span></span></span>
+                  <p class="last-line" data-card-last="gaoshu">还没有学习记录</p>
+                </div>
+                <div class="card-actions">
+                  <button class="btn btn-dark" type="button" data-nav="gaoshu">
+                    进入复习
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <div class="card-links">
+                    <button type="button" data-nav="gaoshu" data-target="5-4">做 E 卷</button>
+                    <button type="button" data-nav="gaoshu" data-target="1">必背清单</button>
+                    <button type="button" data-nav="gaoshu" data-target="3">分层题库</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="subject-card subject-card--pending" aria-label="大学物理，资料待补充">
+              <div class="card-cover">
+                <span class="card-kind">PHYSICS</span>
+                <span class="card-num" aria-hidden="true">03</span>
+                <svg class="card-glyph card-glyph--atom" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <ellipse cx="60" cy="60" rx="50" ry="19" stroke="currentColor" stroke-width="1.5"/>
+                  <ellipse cx="60" cy="60" rx="50" ry="19" stroke="currentColor" stroke-width="1.5" transform="rotate(60 60 60)"/>
+                  <ellipse cx="60" cy="60" rx="50" ry="19" stroke="currentColor" stroke-width="1.5" transform="rotate(120 60 60)"/>
+                  <circle cx="60" cy="60" r="5" fill="currentColor"/>
+                </svg>
+                <div class="card-cover-title">
+                  <small>TO BE ADDED</small>
+                  <strong>大学物理</strong>
+                </div>
+              </div>
+              <div class="card-body">
+                <p class="card-lead">当前资料包里没有发现大物文件。补进资料后，这里也能用同样的方式搜索和复习。</p>
+                <div class="pending-note">
+                  <span aria-hidden="true">＋</span>
+                  <div>
+                    <b>还差这一步</b>
+                    <p>把大物课件或复习资料补进资料包，即可继续整理。</p>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button class="btn btn-outline" type="button" disabled>暂未收录</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <section class="rhythm" aria-labelledby="rhythm-title">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">HOW TO USE</p>
+                <h2 id="rhythm-title">复习的三步节奏</h2>
+              </div>
+              <p>不用把整本书从头看到尾，先找到不会的那一处。</p>
+            </div>
+            <ol class="steps">
+              <li>
+                <span class="step-num">01</span>
+                <div>
+                  <h3>用一套卷定位置</h3>
+                  <p>高程 B 的强化卷每套 100 分钟，高数模拟卷建议 120 分钟。先完整做一轮，再决定复习重点。</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div>
+                  <h3>按错题回到知识点</h3>
+                  <p>用「搜索」找到对应讲解或题目，做完相邻题组，把同一个卡点补透。</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div>
+                  <h3>把进度带去下一台设备</h3>
+                  <p>两科记录统一导出为一个文件。换浏览器或电脑后，导入就能接着复习。</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <footer class="site-footer">
+            <p>拾阶 · 期末复习　<span>内容整理自本地课程资料</span></p>
+            <p>当前收录：高程 B、高等数学（上）　·　进度保存在浏览器 localStorage，不会上传。</p>
+          </footer>
+        </div>
+      </section>
+
+      <div class="stage" id="stage" aria-label="学习区" hidden>
+        <iframe data-subject="gaocheng" title="高程 B 复习站" hidden></iframe>
+        <iframe data-subject="gaoshu" title="高等数学（上）复习站" hidden></iframe>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <button class="is-active" type="button" data-nav="home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="6" height="6" rx="1.5"/>
+          <rect x="14" y="4" width="6" height="6" rx="1.5"/>
+          <rect x="4" y="14" width="6" height="6" rx="1.5"/>
+          <rect x="14" y="14" width="6" height="6" rx="1.5"/>
+        </svg>
+        <span>总览</span>
+      </button>
+      <button type="button" data-nav="gaocheng">
+        <span class="tab-num" aria-hidden="true">01</span>
+        <span>高程 B</span>
+      </button>
+      <button type="button" data-nav="gaoshu">
+        <span class="tab-num" aria-hidden="true">02</span>
+        <span>高数上</span>
+      </button>
+      <button type="button" data-open-records>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 7.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5S15.9 10 12 10 5 8.9 5 7.5Z"/>
+          <path d="M5 7.5v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>
+          <path d="M5 11.5v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>
+        </svg>
+        <span>档案</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog class="modal search-modal" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-box">
+      <h2 class="sr-only" id="search-title">搜索全部考点</h2>
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/>
+          <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="global-search" placeholder="搜索知识点、题目、函数名…" autocomplete="off" spellcheck="false" aria-label="搜索全部考点" aria-controls="search-results">
+        <button class="search-close" type="button" data-close-dialog aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-filters" aria-label="筛选科目">
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter" type="button" data-filter="gaocheng" aria-pressed="false">高程 B</button>
+        <button class="filter" type="button" data-filter="gaoshu" aria-pressed="false">高等数学（上）</button>
+        <span class="search-count" id="search-count" aria-live="polite"></span>
+      </div>
+      <div class="search-hints" id="search-hints">
+        <p>热门搜索</p>
+        <div class="chips">
+          <button class="chip" type="button" data-query="指针">指针</button>
+          <button class="chip" type="button" data-query="文件">文件</button>
+          <button class="chip" type="button" data-query="分部积分">分部积分</button>
+          <button class="chip" type="button" data-query="洛必达">洛必达</button>
+          <button class="chip" type="button" data-query="极限">极限</button>
+          <button class="chip" type="button" data-query="模拟考试">模拟考试</button>
+        </div>
+      </div>
+      <div class="search-results" id="search-results" role="region" aria-label="搜索结果" hidden></div>
+      <div class="search-footer">
+        <span>Enter 打开第一条结果　·　Esc 关闭</span>
+        <span id="search-total"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal archive-modal" id="archive-dialog" aria-labelledby="archive-title">
+    <div class="archive-card">
+      <button class="modal-close" type="button" data-close-dialog aria-label="关闭学习档案">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <p class="eyebrow">STUDY RECORD</p>
+      <h2 id="archive-title">学习档案</h2>
+      <p class="archive-lead">两门课的进度分别保存在当前浏览器。导出后会合成为一份文件；换设备时导入，就能接着复习。</p>
+      <div class="archive-summary" id="archive-summary"></div>
+      <div class="archive-actions">
+        <button class="btn btn-dark" type="button" id="export-records">导出全部记录</button>
+        <button class="btn btn-outline" type="button" id="import-records">导入记录</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <p class="archive-note">记录只在本机；清理浏览器数据会删除进度。也可以在每科页面底部单独导出或导入。</p>
+      <p class="archive-status" id="archive-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+</body>
+</html>
