@@ -163,8 +163,6 @@ svg { display: block; }
   border-radius: 0 4px 4px 0;
   background: var(--lime);
 }
-.side-link.is-pending { cursor: not-allowed; }
-.side-link.is-pending:hover { background: transparent; color: #d8e5dd; }
 .side-icon { width: 19px; height: 19px; flex: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .82; }
 .side-main { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
 .side-main b { font-size: 13.5px; font-weight: 600; letter-spacing: .01em; }
@@ -518,6 +516,7 @@ svg { display: block; }
 .subject-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
 .subject-card--gaocheng { --card-progress: #2b7f72; --card-ink: #eaf8f1; }
 .subject-card--gaoshu { --card-progress: #3d8257; --card-ink: #f1f7e7; }
+.subject-card--physics { --card-progress: #5d70b4; --card-ink: #eef0ff; }
 .card-cover {
   position: relative;
   isolation: isolate;
@@ -534,6 +533,13 @@ svg { display: block; }
     radial-gradient(120% 140% at 94% 2%, rgba(192, 229, 135, .22) 0%, transparent 50%),
     linear-gradient(132deg, #14342b 0%, #204e3a 100%);
 }
+.subject-card--physics .card-cover {
+  background:
+    radial-gradient(120% 140% at 94% 2%, rgba(250, 184, 124, .25) 0%, transparent 50%),
+    linear-gradient(132deg, #1b233c 0%, #30436b 100%);
+}
+.subject-card--physics .card-kind { color: rgba(255, 219, 180, .64); }
+.subject-card--physics .card-cover-title small { color: rgba(255, 223, 191, .62); }
 .card-cover::before {
   content: "";
   position: absolute; inset: 0; z-index: -1;
@@ -582,7 +588,7 @@ svg { display: block; }
   user-select: none;
 }
 .card-glyph--integral { right: 15px; bottom: -43px; font-size: 148px; font-style: italic; transform: rotate(5deg); letter-spacing: 0; }
-.card-glyph--atom { width: 146px; height: 146px; right: -24px; bottom: -27px; transform: rotate(-16deg); color: rgba(20, 45, 38, .18); }
+.card-glyph--atom { width: 146px; height: 146px; right: -24px; bottom: -27px; transform: rotate(-16deg); color: rgba(255, 203, 151, .22); }
 .card-cover-title { position: absolute; z-index: 1; left: 20px; bottom: 17px; display: flex; flex-direction: column; gap: 2px; }
 .card-cover-title small { color: rgba(245, 248, 236, .62); font-size: 9.5px; font-weight: 600; letter-spacing: .13em; }
 .card-cover-title strong { color: #fffdf4; font-size: clamp(21px, 1.8vw, 25px); font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
@@ -622,49 +628,6 @@ svg { display: block; }
   transition: color .18s ease, border-color .18s ease;
 }
 .card-links button:hover { color: var(--ink); border-bottom-color: var(--ink); }
-
-/* Physics placeholder */
-.subject-card--pending {
-  border-style: dashed;
-  border-color: #cfc6b3;
-  background: rgba(255, 253, 247, .55);
-  box-shadow: none;
-}
-.subject-card--pending:hover { transform: none; box-shadow: none; }
-.subject-card--pending .card-cover {
-  color: var(--ink);
-  background:
-    radial-gradient(120% 120% at 100% 0%, rgba(214, 203, 179, .36) 0%, transparent 58%),
-    #f7f3e8;
-  border-bottom: 1px dashed #d7cebc;
-}
-.subject-card--pending .card-cover::before { opacity: .06; }
-.subject-card--pending .card-cover::after { border-color: rgba(20, 45, 38, .09); box-shadow: none; }
-.subject-card--pending .card-kind { color: #9b8c73; }
-.subject-card--pending .card-num { color: #ada18a; }
-.subject-card--pending .card-cover-title small { color: #9d8d73; }
-.subject-card--pending .card-cover-title strong { color: #34443c; }
-.subject-card--pending .card-lead { color: #7b7e7a; }
-.subject-card--pending .card-actions { margin-top: auto; }
-.pending-note {
-  display: flex; gap: 11px; align-items: flex-start;
-  margin-top: auto;
-  padding: 12px;
-  border: 1px dashed #d6ccb9;
-  border-radius: 12px;
-  background: rgba(247, 242, 231, .65);
-}
-.pending-note > span {
-  display: grid; place-items: center; flex: none;
-  width: 23px; height: 23px; margin-top: 1px;
-  border-radius: 50%;
-  background: #e9e0cf;
-  color: #8b795d;
-  font-size: 17px;
-  line-height: 1;
-}
-.pending-note b { display: block; color: #5c5f59; font-size: 11.5px; }
-.pending-note p { margin: 2px 0 0; color: #888a82; font-size: 10.5px; line-height: 1.65; }
 
 /* Three-step rhythm */
 .rhythm { margin-top: 12px; }
@@ -877,6 +840,7 @@ svg { display: block; }
 }
 .subject-badge--gaocheng { color: #246d66; background: #e2f2ee; }
 .subject-badge--gaoshu { color: #3e6d4c; background: #e9f2df; }
+.subject-badge--physics { color: #4f5d9b; background: #e9eaf8; }
 .result-title { display: -webkit-box; margin: 0; overflow: hidden; color: #22372e; font-size: 13.5px; font-weight: 700; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .result-snippet { display: -webkit-box; margin: 4px 0 0; overflow: hidden; color: #7e857b; font-size: 11.5px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .result-item:hover .result-title { color: #0f4e3c; }
@@ -953,13 +917,12 @@ mark { padding: 0 1px; border-radius: 2px; background: #efe2af; color: #3d351d; 
   .hero-side { width: min(100%, 430px); align-self: auto; }
   .hero-art { width: 58%; right: -8%; bottom: -8%; opacity: .85; }
   .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .subject-card--pending { grid-column: 1 / -1; min-height: 0; }
-  .subject-card--pending .card-cover { min-height: 108px; }
-  .subject-card--pending .card-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr); column-gap: 24px; align-items: center; }
-  .subject-card--pending .card-lead { margin: 0; }
-  .subject-card--pending .pending-note { margin-top: 0; }
-  .subject-card--pending .card-actions { margin-top: 12px; grid-column: 1 / -1; flex-direction: row; align-items: center; }
-  .subject-card--pending .card-actions .btn { width: auto; min-width: 150px; }
+  .subject-card--physics {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  }
+  .subject-card--physics .card-cover { min-height: 100%; }
 }
 @media (max-width: 1040px) {
   .app {
@@ -975,24 +938,14 @@ mark { padding: 0 1px; border-radius: 2px; background: #efe2af; color: #3d351d; 
   .today { display: none; }
   .section-head { margin-top: 32px; }
   .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .subject-card--pending { grid-column: 1 / -1; min-height: 0; }
-  .subject-card--pending .card-cover { min-height: 108px; }
-  .subject-card--pending .card-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr); column-gap: 24px; align-items: center; }
-  .subject-card--pending .card-lead { margin: 0; }
-  .subject-card--pending .pending-note { margin-top: 0; }
-  .subject-card--pending .card-actions { margin-top: 12px; grid-column: 1 / -1; flex-direction: row; align-items: center; }
-  .subject-card--pending .card-actions .btn { width: auto; min-width: 150px; }
   .steps { grid-template-columns: 1fr; gap: 0; }
   .steps li { padding: 15px 0 15px; border-top: 1px solid var(--line); }
   .steps li:last-child { padding-bottom: 0; }
 }
 @media (max-width: 720px) {
   .subject-grid { grid-template-columns: minmax(0, 1fr); }
-  .subject-card--pending { grid-column: auto; }
-  .subject-card--pending .card-body { display: flex; align-items: stretch; }
-  .subject-card--pending .pending-note { margin-top: auto; }
-  .subject-card--pending .card-actions { margin-top: 15px; flex-direction: column; align-items: stretch; }
-  .subject-card--pending .card-actions .btn { width: 100%; }
+  .subject-card--physics { grid-column: auto; display: flex; }
+  .subject-card--physics .card-cover { min-height: 145px; }
   .card-lead { min-height: 0; }
   .section-head { align-items: flex-start; flex-direction: column; gap: 6px; }
   .section-head > p { text-align: left; max-width: 430px; }
@@ -1035,7 +988,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #efe2af; color: #3d351d; 
   .card-cover { padding-left: 17px; padding-right: 17px; }
   .card-cover-title { left: 17px; }
   .card-cover-title strong { font-size: 21px; }
-  .subject-card:not(.subject-card--pending) .card-cover { min-height: 132px; }
+  .subject-card .card-cover { min-height: 132px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

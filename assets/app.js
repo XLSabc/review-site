@@ -9,6 +9,8 @@
       storageKey: 'gc1111v1',
       total: 44,
       docTitle: '高程 B · 拾阶',
+      masteryLabel: '专题掌握',
+      showFavorites: true,
     },
     gaoshu: {
       name: '高等数学（上）',
@@ -17,9 +19,22 @@
       storageKey: 'calculus.studio.1',
       total: 2603,
       docTitle: '高等数学（上） · 拾阶',
+      masteryLabel: '已掌握',
+      showFavorites: true,
+    },
+    physics: {
+      name: '大学物理',
+      tabName: '大物',
+      source: 'subjects/physics/index.html',
+      storageKey: 'tj95-v3',
+      checkboxPrefix: 'tjphys-v2-',
+      total: 49,
+      docTitle: '大学物理 · 拾阶',
+      masteryLabel: '公式掌握',
+      showFavorites: false,
     },
   });
-  const SUBJECT_KEYS = ['gaocheng', 'gaoshu'];
+  const SUBJECT_KEYS = ['gaocheng', 'gaoshu', 'physics'];
   const HOME_TITLE = '拾阶 · 期末复习';
   const PREFERENCES_KEY = 'reviewhub.prefs.v1';
   const MAX_RESULTS = 40;
@@ -29,6 +44,12 @@
     ch7: '第 7 章 结构与链表', ch8: '第 8 章 文件', ch9: '第 9 章 面向对象',
   };
   const GAOSHU_SECTIONS = ['解题方法', '必背清单', '快速复习', '分层题库', '冲刺专项', '模拟考试'];
+  const PHYSICS_SECTIONS = {
+    top: '复习首页', s0: '01 质点运动学', s1: '02 动力学基本定律', s2: '03 刚体运动',
+    s3: '04 振动与波动', s4: '09 热力学基础', s5: '10 气体动理论', s6: '13 狭义相对论',
+    s7: 'A 基础自测', s8: 'B 综合限时', s9: 'C 冲刺训练', quiz: '专项训练', wrong: '错题重练',
+  };
+  const ARCHIVE_VERSION = 2;
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -64,19 +85,20 @@
   };
 
   const frameEls = {};
-  const started = { gaocheng: false, gaoshu: false };
-  const ready = { gaocheng: false, gaoshu: false };
-  const pendingTarget = { gaocheng: '', gaoshu: '' };
-  const lastInner = { gaocheng: '', gaoshu: '' };
+  const started = { gaocheng: false, gaoshu: false, physics: false };
+  const ready = { gaocheng: false, gaoshu: false, physics: false };
+  const pendingTarget = { gaocheng: '', gaoshu: '', physics: '' };
+  const lastInner = { gaocheng: '', gaoshu: '', physics: '' };
   const stats = {
-    gaocheng: { mastered: 0, favorites: 0, last: '', percent: 0, hasProgress: false },
-    gaoshu: { mastered: 0, favorites: 0, last: '', percent: 0, hasProgress: false },
+    gaocheng: { mastered: 0, favorites: 0, last: '', percent: 0, hasProgress: false, quizAnswered: 0, quizWrong: 0, paperActivity: 0 },
+    gaoshu: { mastered: 0, favorites: 0, last: '', percent: 0, hasProgress: false, quizAnswered: 0, quizWrong: 0, paperActivity: 0 },
+    physics: { mastered: 0, favorites: 0, last: '', percent: 0, hasProgress: false, quizAnswered: 0, quizWrong: 0, paperActivity: 0 },
   };
   const navStateButtons = $$('.side-link[data-nav], .mobile-nav button[data-nav]');
 
   let active = 'home';
   let homeScroll = 0;
-  let indexMaps = { gaocheng: new Map(), gaoshu: new Map() };
+  let indexMaps = { gaocheng: new Map(), gaoshu: new Map(), physics: new Map() };
   let searchData = null;
   let currentFilter = 'all';
   let searchTimer = 0;
@@ -93,15 +115,42 @@
     }
   }
 
-  function rememberSubject(subject) {
+  function rememberLocation(subject, target) {
+    const value = target || '';
     try {
       const prefs = readPreferences();
-      if (prefs.lastSubject === subject) return;
+      if (!prefs.lastTargets || typeof prefs.lastTargets !== 'object' || Array.isArray(prefs.lastTargets)) prefs.lastTargets = {};
+      if (prefs.lastSubject === subject && prefs.lastTargets[subject] === value) return;
       prefs.lastSubject = subject;
+      prefs.lastTargets[subject] = value;
       localStorage.setItem(PREFERENCES_KEY, JSON.stringify(prefs));
     } catch {
-      // Fall back to the first subject that has progress.
+      // Preferences are a convenience; the subject pages still keep their own progress.
     }
+  }
+
+  function preferredTarget(subject) {
+    const prefs = readPreferences();
+    const targets = prefs.lastTargets;
+    if (targets && typeof targets === 'object' && !Array.isArray(targets) && typeof targets[subject] === 'string') return targets[subject];
+    return '';
+  }
+
+  function readPhysicsCheckboxes() {
+    const checked = [];
+    try {
+      const prefix = SUBJECTS.physics.checkboxPrefix;
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const key = localStorage.key(i);
+        if (!key || !key.startsWith(prefix)) continue;
+        if (localStorage.getItem(key) !== '1') continue;
+        const index = Number(key.slice(prefix.length));
+        if (Number.isInteger(index) && index >= 0) checked.push(index);
+      }
+    } catch {
+      // Blocked storage simply looks like an empty checklist.
+    }
+    return Array.from(new Set(checked)).sort((a, b) => a - b);
   }
 
   function readStoredState(key) {
@@ -122,6 +171,9 @@
       let mastered = 0;
       let favorites = 0;
       let last = typeof state.last === 'string' ? state.last : '';
+      let quizAnswered = 0;
+      let quizWrong = 0;
+      let paperActivity = 0;
 
       if (subject === 'gaocheng') {
         const done = Array.isArray(state.done)
@@ -132,11 +184,25 @@
           : new Set();
         mastered = done.size;
         favorites = pins.size;
-      } else {
+      } else if (subject === 'gaoshu') {
         for (const [key, value] of Object.entries(state)) {
           if (!value) continue;
           if (/^d\d+-\d+(?:-\d+)?$/.test(key)) mastered += 1;
           else if (/^f\d+-\d+(?:-\d+)?$/.test(key)) favorites += 1;
+        }
+      } else {
+        mastered = readPhysicsCheckboxes().length;
+        last = '';
+        if (state.ans && typeof state.ans === 'object' && !Array.isArray(state.ans)) quizAnswered = Object.keys(state.ans).length;
+        if (state.bad && typeof state.bad === 'object' && !Array.isArray(state.bad)) quizWrong = Object.keys(state.bad).length;
+        if (state.paper && typeof state.paper === 'object' && !Array.isArray(state.paper)) {
+          for (const paper of Object.values(state.paper)) {
+            if (!paper || typeof paper !== 'object') continue;
+            const choiceCount = paper.choice && typeof paper.choice === 'object' ? Object.keys(paper.choice).length : 0;
+            const marksCount = paper.marks && typeof paper.marks === 'object' ? Object.keys(paper.marks).length : 0;
+            const begun = Boolean(paper.submitted || paper.until) || choiceCount > 0 || marksCount > 0 || (typeof paper.remain === 'number' && paper.remain !== 5400);
+            if (begun) paperActivity += 1;
+          }
         }
       }
 
@@ -147,7 +213,10 @@
         favorites,
         last,
         percent,
-        hasProgress: mastered > 0 || favorites > 0 || Boolean(last),
+        hasProgress: mastered > 0 || favorites > 0 || Boolean(last) || quizAnswered > 0 || paperActivity > 0,
+        quizAnswered,
+        quizWrong,
+        paperActivity,
       };
     }
   }
@@ -155,7 +224,7 @@
   function prepareIndex() {
     const source = window.STUDY_INDEX;
     if (!source || !source.entries || typeof source.entries !== 'object') return false;
-    indexMaps = { gaocheng: new Map(), gaoshu: new Map() };
+    indexMaps = { gaocheng: new Map(), gaoshu: new Map(), physics: new Map() };
     searchData = [];
     for (const subject of SUBJECT_KEYS) {
       const rows = Array.isArray(source.entries[subject]) ? source.entries[subject] : [];
@@ -165,10 +234,12 @@
         const title = String(row[1] || '');
         const category = String(row[2] || '');
         const text = String(row[3] || '');
+        const target = String(row[4] || id);
         indexMaps[subject].set(id, { title, category });
         searchData.push({
           subject,
           id,
+          target,
           title,
           category,
           text,
@@ -185,6 +256,12 @@
   }
 
   function resolveTitle(subject, id) {
+    if (subject === 'physics') {
+      if (PHYSICS_SECTIONS[id]) return PHYSICS_SECTIONS[id];
+      const quizMatch = /^quiz-(\d+)$/.exec(id);
+      if (quizMatch) return '专项训练 · 第 ' + (Number(quizMatch[1]) + 1) + ' 题';
+      return '';
+    }
     const entry = indexMaps[subject] && indexMaps[subject].get(id);
     if (subject === 'gaoshu' && entry) {
       // For a question, the category (section / topic / number) is a cleaner
@@ -212,11 +289,21 @@
     return '';
   }
 
+  function targetForSubject(subject) {
+    const pref = preferredTarget(subject);
+    return stats[subject].last || pref || '';
+  }
+
   function lastLineFor(subject) {
     const stat = stats[subject];
-    if (stat.last) {
-      const title = resolveTitle(subject, stat.last);
-      return title ? '上次：' + title : '继续上次进度';
+    const lastLocation = subject === 'physics' ? (preferredTarget(subject) || stat.last) : (stat.last || preferredTarget(subject));
+    if (stat.hasProgress && lastLocation) {
+      const title = resolveTitle(subject, lastLocation);
+      if (title) return '上次：' + title;
+    }
+    if (subject === 'physics' && stat.hasProgress) {
+      if (stat.quizAnswered > 0) return '专项已答 ' + stat.quizAnswered + ' / 35 · 待重练 ' + stat.quizWrong;
+      if (stat.paperActivity > 0) return '模拟卷已有作答记录';
     }
     if (stat.hasProgress) return '已有学习进度，继续巩固';
     return '还没有学习记录';
@@ -226,10 +313,10 @@
     const prefs = readPreferences();
     const preferred = prefs.lastSubject;
     if (preferred && SUBJECTS[preferred] && stats[preferred].hasProgress) {
-      return { subject: preferred, target: stats[preferred].last || '' };
+      return { subject: preferred, target: targetForSubject(preferred) };
     }
     const first = SUBJECT_KEYS.find(subject => stats[subject].hasProgress);
-    return first ? { subject: first, target: stats[first].last || '' } : null;
+    return first ? { subject: first, target: targetForSubject(first) } : null;
   }
 
   // ------------------------------------------------------------------
@@ -358,6 +445,7 @@
     const target = getInner(subject);
     pendingTarget[subject] = target;
     lastInner[subject] = target;
+    rememberLocation(subject, target);
     if (active === subject) {
       const hash = makeHash(subject, target);
       if (location.hash !== hash) {
@@ -435,7 +523,6 @@
     if (!meta) return;
     if (active === 'home') homeScroll = dom.home.scrollTop;
     active = subject;
-    rememberSubject(subject);
     dom.home.hidden = true;
     dom.stage.hidden = false;
     for (const key of SUBJECT_KEYS) frameEls[key].hidden = key !== subject;
@@ -446,6 +533,7 @@
     const actual = target || (started[subject] ? getInner(subject) : '');
     pendingTarget[subject] = actual;
     lastInner[subject] = actual;
+    rememberLocation(subject, actual);
     dom.stage.classList.toggle('is-loading', !ready[subject]);
     markActiveNav(subject);
     document.title = meta.docTitle;
@@ -666,14 +754,14 @@
     }
 
     if (!total) {
-      clearSearchResults('没有找到相关内容', '换个更短的关键词试试，例如「极限」「指针」「分部积分」。');
+      clearSearchResults('没有找到相关内容', '换个更短的关键词试试，例如「极限」「指针」「分部积分」「刚体」。');
       return;
     }
 
     dom.searchResults.innerHTML = shown.map(({ item }) => {
       const snippet = searchSnippet(item.text, terms, 176);
       return `
-        <button class="result-item" type="button" data-subject="${item.subject}" data-id="${escapeHtml(item.id)}">
+        <button class="result-item" type="button" data-subject="${item.subject}" data-target="${escapeHtml(item.target || item.id)}" data-id="${escapeHtml(item.id)}">
           <span class="result-meta">
             <span class="subject-badge subject-badge--${item.subject}">${escapeHtml(SUBJECTS[item.subject].tabName)}</span>
             <span>${escapeHtml(clip(item.category, 74))}</span>
@@ -699,19 +787,28 @@
   // ------------------------------------------------------------------
   // Learning archive: export / import
   // ------------------------------------------------------------------
+  function archiveDetail(subject) {
+    const meta = SUBJECTS[subject];
+    const stat = stats[subject];
+    let detail = meta.masteryLabel + ' ' + formatNumber(stat.mastered) + ' / ' + formatNumber(meta.total);
+    if (meta.showFavorites) detail += ' · 收藏 ' + formatNumber(stat.favorites);
+    if (subject === 'physics') detail += ' · 专项 ' + formatNumber(stat.quizAnswered) + ' / 35';
+    return detail;
+  }
+
   function renderArchiveSummary() {
     if (!dom.archiveSummary) return;
     dom.archiveSummary.innerHTML = SUBJECT_KEYS.map(subject => {
       const meta = SUBJECTS[subject];
       const stat = stats[subject];
-      const detail = '已掌握 ' + formatNumber(stat.mastered) + ' / ' + formatNumber(meta.total) + ' · 收藏 ' + formatNumber(stat.favorites);
+      const detail = archiveDetail(subject);
       return `
         <div class="archive-row">
           <div class="archive-row-head">
             <b>${escapeHtml(meta.name)}</b>
-            <span>${detail}</span>
+            <span>${escapeHtml(detail)}</span>
           </div>
-          <span class="bar" role="progressbar" aria-label="${escapeHtml(meta.name)}掌握进度" aria-valuemin="0" aria-valuemax="${meta.total}" aria-valuenow="${stat.mastered}"><span style="width:${stat.percent}%"></span></span>
+          <span class="bar" role="progressbar" aria-label="${escapeHtml(meta.name)}${escapeHtml(meta.masteryLabel)}进度" aria-valuemin="0" aria-valuemax="${meta.total}" aria-valuenow="${stat.mastered}"><span style="width:${stat.percent}%"></span></span>
           <p class="last-line">${escapeHtml(lastLineFor(subject))}</p>
         </div>
       `;
@@ -748,6 +845,17 @@
     const subjects = {};
     let available = 0;
     for (const subject of SUBJECT_KEYS) {
+      if (subject === 'physics') {
+        const state = readStoredState(SUBJECTS.physics.storageKey);
+        const checkboxes = readPhysicsCheckboxes();
+        if ((state && Object.keys(state).length) || checkboxes.length) {
+          subjects.physics = { state: state || {}, checkboxes };
+          available += 1;
+        } else {
+          subjects.physics = null;
+        }
+        continue;
+      }
       const state = readStoredState(SUBJECTS[subject].storageKey);
       if (state && Object.keys(state).length) {
         subjects[subject] = state;
@@ -762,7 +870,7 @@
     }
     const payload = {
       app: 'shijie-review',
-      version: 1,
+      version: ARCHIVE_VERSION,
       exportedAt: new Date().toISOString(),
       subjects,
     };
@@ -784,8 +892,19 @@
 
   function normaliseImportedFile(object) {
     const writes = {};
-    if (object && object.app === 'shijie-review' && object.version === 1 && object.subjects && typeof object.subjects === 'object' && !Array.isArray(object.subjects)) {
+    if (object && object.app === 'shijie-review' && (object.version === 1 || object.version === 2) && object.subjects && typeof object.subjects === 'object' && !Array.isArray(object.subjects)) {
       for (const subject of SUBJECT_KEYS) {
+        if (subject === 'physics') {
+          const value = object.subjects.physics;
+          if (object.version === 2 && value && typeof value === 'object' && !Array.isArray(value)) {
+            const state = value.state && typeof value.state === 'object' && !Array.isArray(value.state) ? value.state : {};
+            const checkboxes = Array.isArray(value.checkboxes)
+              ? Array.from(new Set(value.checkboxes.filter(n => Number.isInteger(n) && n >= 0 && n < SUBJECTS.physics.total)))
+              : [];
+            if (Object.keys(state).length || checkboxes.length) writes.physics = { state, checkboxes };
+          }
+          continue;
+        }
         const state = object.subjects[subject];
         if (state && typeof state === 'object' && !Array.isArray(state) && Object.keys(state).length) {
           writes[subject] = state;
@@ -847,7 +966,16 @@
 
     try {
       for (const subject of subjects) {
-        localStorage.setItem(SUBJECTS[subject].storageKey, JSON.stringify(normalised.writes[subject]));
+        const write = normalised.writes[subject];
+        if (subject === 'physics') {
+          localStorage.setItem(SUBJECTS.physics.storageKey, JSON.stringify(write.state || {}));
+          const checked = new Set(write.checkboxes || []);
+          for (let i = 0; i < SUBJECTS.physics.total; i += 1) {
+            localStorage.setItem(SUBJECTS.physics.checkboxPrefix + i, checked.has(i) ? '1' : '0');
+          }
+        } else {
+          localStorage.setItem(SUBJECTS[subject].storageKey, JSON.stringify(write));
+        }
       }
     } catch {
       setArchiveStatus('导入失败：浏览器未允许写入本地存储。请检查隐私设置后重试。', 'error');
@@ -910,7 +1038,7 @@
       if (resumeButton) {
         const subject = resumeButton.dataset.resume;
         if (SUBJECTS[subject]) {
-          openSubject(subject, stats[subject].last || '', { push: true, focus: true });
+          openSubject(subject, targetForSubject(subject), { push: true, focus: true });
         }
         return;
       }
@@ -918,9 +1046,9 @@
       const resultButton = target.closest('.result-item');
       if (resultButton && dom.searchDialog.contains(resultButton)) {
         const subject = resultButton.dataset.subject;
-        const id = resultButton.dataset.id;
+        const target = resultButton.dataset.target || resultButton.dataset.id || '';
         closeSearch();
-        if (SUBJECTS[subject]) openSubject(subject, id || '', { push: true, focus: true });
+        if (SUBJECTS[subject]) openSubject(subject, target, { push: true, focus: true });
         return;
       }
 
@@ -1045,7 +1173,7 @@
 
     window.addEventListener('hashchange', applyLocation);
     window.addEventListener('storage', event => {
-      if (event.key === null || event.key === 'gc1111v1' || event.key === 'calculus.studio.1') {
+      if (event.key === null || event.key === 'gc1111v1' || event.key === 'calculus.studio.1' || event.key === 'tj95-v3' || (typeof event.key === 'string' && event.key.startsWith('tjphys-v2-'))) {
         refreshStats();
         renderHeroProgress();
         renderCardStats();

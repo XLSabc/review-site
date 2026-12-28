@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>拾阶 · 期末复习</title>
-  <meta name="description" content="把高程 B 与高等数学（上）的复习资料整理到一处。按章节复习、用模拟卷校准，并统一搜索两科知识点与题目。">
+  <meta name="description" content="把高程 B、高等数学（上）与大学物理的复习资料整理到一处。按章节复习、用模拟卷校准，并统一搜索三科知识点与题目。">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0f2c24">
   <link rel="canonical" href="https://xlsabc.github.io/review-site/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xlsabc.github.io/review-site/">
   <meta property="og:title" content="拾阶 · 期末复习">
-  <meta property="og:description" content="高程 B 与高等数学（上）的统一复习入口：章节、逐行例题、题库、模拟卷和跨科搜索。">
+  <meta property="og:description" content="高程 B、高等数学（上）与大学物理的统一复习入口：章节、例题、题库、专项训练、模拟卷和跨科搜索。">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/app.css">
@@ -44,7 +44,7 @@
             <rect x="4" y="14" width="6" height="6" rx="1.5"/>
             <rect x="14" y="14" width="6" height="6" rx="1.5"/>
           </svg>
-          <span class="side-main"><b>总览</b><small>两门课的复习台</small></span>
+          <span class="side-main"><b>总览</b><small>三门课的复习台</small></span>
         </button>
 
         <p class="side-label">科目</p>
@@ -59,10 +59,10 @@
           <span class="side-main"><b>高等数学（上）</b><small>微积分</small></span>
           <span class="side-pct" data-side-progress="gaoshu">0%</span>
         </button>
-        <button class="side-link side-subject is-pending" type="button" disabled title="当前资料包里没有发现大物文件">
+        <button class="side-link side-subject" type="button" data-nav="physics">
           <span class="side-num" aria-hidden="true">03</span>
-          <span class="side-main"><b>大学物理</b><small>资料待补充</small></span>
-          <span class="side-pct">—</span>
+          <span class="side-main"><b>大学物理</b><small>力学 · 热学 · 相对论</small></span>
+          <span class="side-pct" data-side-progress="physics">0%</span>
         </button>
       </nav>
 
@@ -134,7 +134,7 @@
             <div class="hero-copy">
               <p class="eyebrow">REVIEW WORKSPACE <i aria-hidden="true"></i> 期末复习</p>
               <h1 id="hero-title">把不会的，<br><em>练成会的。</em></h1>
-              <p class="hero-lead">高程 B 与高等数学（上）已经整理到一处。先用一套卷找到薄弱点，再回到章节里，把每一个概念练扎实。</p>
+              <p class="hero-lead">高程 B、高等数学（上）与大学物理已经整理到一处。先用一套卷找到薄弱点，再回到章节里，把每一个概念练扎实。</p>
               <div class="hero-actions">
                 <button class="btn btn-lime" type="button" id="hero-continue">
                   <span id="hero-continue-label">开始第一轮复习</span>
@@ -170,7 +170,7 @@
           <div class="section-head" id="subjects">
             <div>
               <p class="eyebrow">SUBJECTS</p>
-              <h2>两门课，一个节奏</h2>
+              <h2>三门课，一个节奏</h2>
             </div>
             <p>先选一门进入，进度会自动接上。</p>
           </div>
@@ -253,7 +253,7 @@
               </div>
             </article>
 
-            <article class="subject-card subject-card--pending" aria-label="大学物理，资料待补充">
+            <article class="subject-card subject-card--physics" id="subject-physics">
               <div class="card-cover">
                 <span class="card-kind">PHYSICS</span>
                 <span class="card-num" aria-hidden="true">03</span>
@@ -264,21 +264,35 @@
                   <circle cx="60" cy="60" r="5" fill="currentColor"/>
                 </svg>
                 <div class="card-cover-title">
-                  <small>TO BE ADDED</small>
+                  <small>UNIVERSITY PHYSICS</small>
                   <strong>大学物理</strong>
                 </div>
               </div>
               <div class="card-body">
-                <p class="card-lead">当前资料包里没有发现大物文件。补进资料后，这里也能用同样的方式搜索和复习。</p>
-                <div class="pending-note">
-                  <span aria-hidden="true">＋</span>
-                  <div>
-                    <b>还差这一步</b>
-                    <p>把大物课件或复习资料补进资料包，即可继续整理。</p>
+                <p class="card-lead">从质点运动到狭义相对论，用 7 章公式、专项题和 3 套卷冲刺。</p>
+                <ul class="card-facts" aria-label="大学物理资料概况">
+                  <li>7 章核心考点</li>
+                  <li>49 组必背公式</li>
+                  <li>35 题专项 · 3 套卷</li>
+                </ul>
+                <div class="card-progress">
+                  <div class="progress-head">
+                    <span>公式掌握</span>
+                    <b data-card-progress="physics">0 / 49</b>
                   </div>
+                  <span class="bar" data-card-bar="physics" role="progressbar" aria-label="大学物理公式掌握进度" aria-valuemin="0" aria-valuemax="49" aria-valuenow="0"><span></span></span>
+                  <p class="last-line" data-card-last="physics">还没有学习记录</p>
                 </div>
                 <div class="card-actions">
-                  <button class="btn btn-outline" type="button" disabled>暂未收录</button>
+                  <button class="btn btn-dark" type="button" data-nav="physics">
+                    进入复习
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <div class="card-links">
+                    <button type="button" data-nav="physics" data-target="quiz">专项训练</button>
+                    <button type="button" data-nav="physics" data-target="wrong">错题重练</button>
+                    <button type="button" data-nav="physics" data-target="s7">模拟卷</button>
+                  </div>
                 </div>
               </div>
             </article>
@@ -297,7 +311,7 @@
                 <span class="step-num">01</span>
                 <div>
                   <h3>用一套卷定位置</h3>
-                  <p>高程 B 的强化卷每套 100 分钟，高数模拟卷建议 120 分钟。先完整做一轮，再决定复习重点。</p>
+                  <p>高程 B 的强化卷每套 100 分钟，高数模拟卷建议 120 分钟，大物模拟卷建议 90 分钟。先完整做一轮，再决定复习重点。</p>
                 </div>
               </li>
               <li>
@@ -311,7 +325,7 @@
                 <span class="step-num">03</span>
                 <div>
                   <h3>把进度带去下一台设备</h3>
-                  <p>两科记录统一导出为一个文件。换浏览器或电脑后，导入就能接着复习。</p>
+                  <p>三科记录统一导出为一个文件。换浏览器或电脑后，导入就能接着复习。</p>
                 </div>
               </li>
             </ol>
@@ -319,7 +333,7 @@
 
           <footer class="site-footer">
             <p>拾阶 · 期末复习　<span>内容整理自本地课程资料</span></p>
-            <p>当前收录：高程 B、高等数学（上）　·　进度保存在浏览器 localStorage，不会上传。</p>
+            <p>当前收录：高程 B、高等数学（上）、大学物理　·　进度保存在浏览器 localStorage，不会上传。</p>
           </footer>
         </div>
       </section>
@@ -327,6 +341,7 @@
       <div class="stage" id="stage" aria-label="学习区" hidden>
         <iframe data-subject="gaocheng" title="高程 B 复习站" hidden></iframe>
         <iframe data-subject="gaoshu" title="高等数学（上）复习站" hidden></iframe>
+        <iframe data-subject="physics" title="大学物理复习站" hidden></iframe>
       </div>
     </div>
 
@@ -347,6 +362,10 @@
       <button type="button" data-nav="gaoshu">
         <span class="tab-num" aria-hidden="true">02</span>
         <span>高数上</span>
+      </button>
+      <button type="button" data-nav="physics">
+        <span class="tab-num" aria-hidden="true">03</span>
+        <span>大物</span>
       </button>
       <button type="button" data-open-records>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -374,6 +393,7 @@
         <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
         <button class="filter" type="button" data-filter="gaocheng" aria-pressed="false">高程 B</button>
         <button class="filter" type="button" data-filter="gaoshu" aria-pressed="false">高等数学（上）</button>
+        <button class="filter" type="button" data-filter="physics" aria-pressed="false">大学物理</button>
         <span class="search-count" id="search-count" aria-live="polite"></span>
       </div>
       <div class="search-hints" id="search-hints">
@@ -384,7 +404,9 @@
           <button class="chip" type="button" data-query="分部积分">分部积分</button>
           <button class="chip" type="button" data-query="洛必达">洛必达</button>
           <button class="chip" type="button" data-query="极限">极限</button>
-          <button class="chip" type="button" data-query="模拟考试">模拟考试</button>
+          <button class="chip" type="button" data-query="模拟卷">模拟卷</button>
+          <button class="chip" type="button" data-query="刚体">刚体</button>
+          <button class="chip" type="button" data-query="相对论">相对论</button>
         </div>
       </div>
       <div class="search-results" id="search-results" role="region" aria-label="搜索结果" hidden></div>
@@ -402,14 +424,14 @@
       </button>
       <p class="eyebrow">STUDY RECORD</p>
       <h2 id="archive-title">学习档案</h2>
-      <p class="archive-lead">两门课的进度分别保存在当前浏览器。导出后会合成为一份文件；换设备时导入，就能接着复习。</p>
+      <p class="archive-lead">三门课的进度分别保存在当前浏览器。导出后会合成为一份文件；换设备时导入，就能接着复习。</p>
       <div class="archive-summary" id="archive-summary"></div>
       <div class="archive-actions">
         <button class="btn btn-dark" type="button" id="export-records">导出全部记录</button>
         <button class="btn btn-outline" type="button" id="import-records">导入记录</button>
         <input type="file" id="import-file" accept=".json,application/json" hidden>
       </div>
-      <p class="archive-note">记录只在本机；清理浏览器数据会删除进度。也可以在每科页面底部单独导出或导入。</p>
+      <p class="archive-note">记录只在本机；清理浏览器数据会删除进度。高程 B 与高等数学（上）页面底部也保留了单独的导出 / 导入按钮。</p>
       <p class="archive-status" id="archive-status" role="status" aria-live="polite"></p>
     </div>
   </dialog>
