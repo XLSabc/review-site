@@ -38,6 +38,7 @@
   const HOME_TITLE = '拾阶 · 期末复习';
   const PREFERENCES_KEY = 'reviewhub.prefs.v1';
   const MAX_RESULTS = 40;
+  const PHYSICS_QUIZ_TOTAL = 770;
   const GAOCHENG_CHAPTERS = {
     ch1: '第 1 章 程序入门', ch2: '第 2 章 表达式', ch3: '第 3 章 控制结构',
     ch4: '第 4 章 数组与字符串', ch5: '第 5 章 指针', ch6: '第 6 章 函数',
@@ -302,7 +303,7 @@
       if (title) return '上次：' + title;
     }
     if (subject === 'physics' && stat.hasProgress) {
-      if (stat.quizAnswered > 0) return '专项已答 ' + stat.quizAnswered + ' / 35 · 待重练 ' + stat.quizWrong;
+      if (stat.quizAnswered > 0) return '专项已答 ' + stat.quizAnswered + ' / ' + PHYSICS_QUIZ_TOTAL + ' · 待重练 ' + stat.quizWrong;
       if (stat.paperActivity > 0) return '模拟卷已有作答记录';
     }
     if (stat.hasProgress) return '已有学习进度，继续巩固';
@@ -792,7 +793,7 @@
     const stat = stats[subject];
     let detail = meta.masteryLabel + ' ' + formatNumber(stat.mastered) + ' / ' + formatNumber(meta.total);
     if (meta.showFavorites) detail += ' · 收藏 ' + formatNumber(stat.favorites);
-    if (subject === 'physics') detail += ' · 专项 ' + formatNumber(stat.quizAnswered) + ' / 35';
+    if (subject === 'physics') detail += ' · 专项 ' + formatNumber(stat.quizAnswered) + ' / ' + PHYSICS_QUIZ_TOTAL;
     return detail;
   }
 

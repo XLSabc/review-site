@@ -219,7 +219,7 @@ def index_gaoshu(path: Path) -> list[list[str]]:
 
 
 def index_physics(path: Path) -> list[list[str]]:
-    """Index physics revision articles, mock-paper pieces and the 35-question bank.
+    """Index physics revision articles, mock-paper pieces and the physics question bank.
 
     Physics entries carry a fifth value: the hash target on the physics page.
     Several search entries can therefore point at the same section.
