@@ -213,7 +213,7 @@ def index_gaoshu(path: Path) -> list[list[str]]:
                 opt_text = " ".join(cleanup_text(x) for x in opts)
                 entry_title = clip(q_text, 150)
                 searchable = " ".join(x for x in (q_text, a_text, opt_text) if x)
-                cat = names[i] + " · " + plain_topic + f" · 第 {k + 1} 题" if i in (3, 4, 5, 6, 7, 8) else names[i] + " · " + plain_topic
+                cat = names[i] + " · " + plain_topic + f" · 第 {k + 1} 题" if i in (3, 4, 5, 6, 7, 8, 9) else names[i] + " · " + plain_topic
                 entries.append([f"{topic_id}-{k}", entry_title, cat, clip(searchable, 4000)])
     return entries
 
