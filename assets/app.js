@@ -17,7 +17,7 @@
       tabName: '高数上',
       source: 'subjects/gaoshu/index.html',
       storageKey: 'calculus.studio.1',
-      total: 3190,
+      total: 4797,
       docTitle: '高等数学（上） · 拾阶',
       masteryLabel: '已掌握',
       showFavorites: true,
