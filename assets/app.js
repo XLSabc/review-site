@@ -17,7 +17,7 @@
       tabName: '高数上',
       source: 'subjects/gaoshu/index.html',
       storageKey: 'calculus.studio.1',
-      total: 2603,
+      total: 2988,
       docTitle: '高等数学（上） · 拾阶',
       masteryLabel: '已掌握',
       showFavorites: true,
@@ -44,7 +44,7 @@
     ch4: '第 4 章 数组与字符串', ch5: '第 5 章 指针', ch6: '第 6 章 函数',
     ch7: '第 7 章 结构与链表', ch8: '第 8 章 文件', ch9: '第 9 章 面向对象',
   };
-  const GAOSHU_SECTIONS = ['解题方法', '必背清单', '快速复习', '分层题库', '冲刺专项', '模拟考试'];
+  const GAOSHU_SECTIONS = ['解题方法', '必背清单', '快速复习', '分层题库', '冲刺专项', '模拟考试', '精选题库', '概念单选', '新增专题'];
   const PHYSICS_SECTIONS = {
     top: '复习首页', s0: '01 质点运动学', s1: '02 动力学基本定律', s2: '03 刚体运动',
     s3: '04 振动与波动', s4: '09 热力学基础', s5: '10 气体动理论', s6: '13 狭义相对论',
